@@ -13,10 +13,10 @@ connectDB()
 //for cors
 app.use(express.json())
 app.use(cors())
-app.get('/', (req,res) =>{
+app.get('/', async (req,res) =>{
     //looks for items
-    const items = itemModel.find()
-    res.json(items)
+    const response = await itemModel.find()
+    return res.json({items : response})
 })
 
 app.post('/items', async (req, res) => {
