@@ -7,10 +7,11 @@ const app = express()
 
 const port = 3000
 connectDB()
-
+app.use(express.json())
 app.post('/items', async (req, res) => {
     try {
         const newItem = await itemModel.create(req.body)
+        console.log(req.body)
 
         res.status(201).json(newItem)
 
