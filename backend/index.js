@@ -3,11 +3,22 @@
 import express from 'express'
 import connectDB from './connect.js'
 import itemModel from './models/item.js'
+import cors from 'cors'
+
 const app = express()
 
 const port = 3000
 connectDB()
+//middleware allows you to add stuff to the database. 
+//for cors
 app.use(express.json())
+app.use(cors())
+app.get('/', (req,res) =>{
+    //looks for items
+    const items = itemModel.find()
+    res.json(items)
+})
+
 app.post('/items', async (req, res) => {
     try {
         const newItem = await itemModel.create(req.body)
