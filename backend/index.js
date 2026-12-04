@@ -15,8 +15,8 @@ app.use(express.json())
 app.use(cors())
 app.get('/', async (req,res) =>{
     //looks for items
-    const response = await itemModel.find()
-    return res.json({items : response})
+    const items = await itemModel.find()
+    res.json(items)
 })
 
 app.post('/items', async (req, res) => {
