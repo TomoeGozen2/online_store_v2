@@ -4,6 +4,7 @@ import express from 'express'
 import connectDB from './connect.js'
 import itemModel from './models/item.js'
 import cors from 'cors'
+import authRoutes from "./routes/auth.js";
 
 const app = express()
 
@@ -12,6 +13,8 @@ connectDB()
 //middleware allows you to add stuff to the database. 
 //for cors
 app.use(express.json())
+app.use("/api/auth", authRoutes)
+
 app.use(cors())
 app.get('/', async (req,res) =>{
     //looks for items
