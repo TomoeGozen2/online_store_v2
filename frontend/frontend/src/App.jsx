@@ -20,15 +20,18 @@ export default function App() {
 
     return (
         
+      <Routes>
+    <Route path="/" element={
         <div>
-             <Routes>
-      <Route path="/register" element={<Register />} />
-    </Routes>
             {items.map(item => (
                 <p key={item._id}>
                     {item.name}, {item.description}
                 </p>
             ))}
         </div>
+    } />
+
+    <Route path="/register" element={<Register />} />
+</Routes>
     );
 }
