@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
-import Register from "./pages/Register.jsx";
+import Register from "../pages/Register";
 
 export default function App() {
     const [items, setItems] = useState([]);
