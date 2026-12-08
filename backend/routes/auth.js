@@ -1,7 +1,8 @@
 
 import express from 'express'
-import { register, login, getMe} from "../controllers/authController.js"
+import { register, login, getMe, logout} from "../controllers/authController.js"
 import { protect } from "../middleware/auth.js";
+
 import jwt from "jsonwebtoken"
 
 const router = express.Router();
@@ -9,6 +10,7 @@ const router = express.Router();
 router.post("/register", register);
 router.post("/login", login);
 router.get("/me", protect, getMe);
+router.post("/logout", protect, logout);
 
 export const protect = (req, res, next) => {
 

@@ -91,3 +91,8 @@ export const getMe = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+export const logout = (req, res) => {
+    res.json({ message: "Logged out" });
+    };
+    
