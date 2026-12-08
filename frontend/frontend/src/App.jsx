@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import Register from "../pages/Register";
 import Login from "./Login";
 import './App.css';
+import Dashboard from "../pages/Dashboard"
 export default function App() {
     const [items, setItems] = useState([]);
 
@@ -32,9 +33,10 @@ export default function App() {
             ))}
         </div>
     } />
-
+    <Route path="/" element={<Register />} />
     <Route path="/register" element={<Register />} />
     <Route path="/login" element={<Login />} />
+    <Route path="/dashboard" element={<Dashboard />} />
 </Routes>
     );
 }

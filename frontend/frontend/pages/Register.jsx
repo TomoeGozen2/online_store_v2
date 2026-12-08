@@ -9,6 +9,7 @@ export default function Register() {
     const [form, setForm] = useState({ username: "", email: "", password: "" });
   const [error, setError] = useState("");
 
+  //When user types the change is tracked here. 
    function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
