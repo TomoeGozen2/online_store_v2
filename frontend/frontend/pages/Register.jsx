@@ -11,6 +11,7 @@ export default function Register() {
 
   //When user types the change is tracked here. 
    function handleChange(e) {
+    //... spread operator it takes the stuff from the form puts it inside setForm
     setForm({ ...form, [e.target.name]: e.target.value });
   }
     async function handleSubmit(e) {
