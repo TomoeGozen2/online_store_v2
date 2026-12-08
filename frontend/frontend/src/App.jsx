@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Register from "./pages/Register.jsx";
 
 export default function App() {
     const [items, setItems] = useState([]);
@@ -17,7 +19,11 @@ export default function App() {
     }, []);
 
     return (
+        
         <div>
+             <Routes>
+      <Route path="/register" element={<Register />} />
+    </Routes>
             {items.map(item => (
                 <p key={item._id}>
                     {item.name}, {item.description}
