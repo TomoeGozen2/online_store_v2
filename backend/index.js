@@ -9,9 +9,11 @@ import authRoutes from "./routes/auth.js";
 const app = express()
 
 const port = 3000
+//connects momgodb
 connectDB()
-//middleware allows you to add stuff to the database. 
-//for cors
+//middleware
+//express methods
+//cors lets the backend and front end communicate
 app.use(cors())
 app.use(express.json())
 app.use("/api/auth", authRoutes)
