@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Register from "../pages/Register";
-
+import Login from "./Login";
+import './App.css';
 export default function App() {
     const [items, setItems] = useState([]);
 
@@ -21,8 +22,9 @@ export default function App() {
     return (
         
       <Routes>
+        
     <Route path="/" element={
-        <div>
+        <div className = "card_text">
             {items.map(item => (
                 <p key={item._id}>
                     {item.name}, {item.description}
@@ -32,6 +34,7 @@ export default function App() {
     } />
 
     <Route path="/register" element={<Register />} />
+    <Route path="/login" element={<Login />} />
 </Routes>
     );
 }

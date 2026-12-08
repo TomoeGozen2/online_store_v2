@@ -12,10 +12,11 @@ const port = 3000
 connectDB()
 //middleware allows you to add stuff to the database. 
 //for cors
+app.use(cors())
 app.use(express.json())
 app.use("/api/auth", authRoutes)
 
-app.use(cors())
+
 app.get('/', async (req,res) =>{
     //looks for items
     const items = await itemModel.find()
