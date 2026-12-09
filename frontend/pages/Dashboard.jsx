@@ -24,7 +24,7 @@ export default function Dashboard() {
     // fetches clothing items from backend
     useEffect(() => {
         const fetchData = async () => {
-            const res = await fetch("http://localhost:3000/");
+            const res = await fetch(`${API}/`);
             const data = await res.json();
 
             console.log(data);
