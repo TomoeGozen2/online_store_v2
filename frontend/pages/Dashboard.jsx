@@ -37,7 +37,7 @@ export default function Dashboard() {
     // fetches the user's cart from the backend
     async function fetchCart() {
         try {
-            const res = await fetch("http://localhost:3000/api/cart", {
+            const res = await fetch(`${API}/api/cart`, {
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }
@@ -67,7 +67,7 @@ export default function Dashboard() {
     // adds an item to the cart
     async function handleAddToCart(productId) {
         try {
-            const res = await fetch("http://localhost:3000/api/cart/add", {
+            const res = await fetch(`${API}/api/cart/add`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -94,7 +94,7 @@ export default function Dashboard() {
     // removes an item from the cart
 async function handleRemoveFromCart(productId) {
     try {
-        const res = await fetch("http://localhost:3000/api/cart/remove", {
+        const res = await fetch(`${API}/api/cart/remove`, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",
