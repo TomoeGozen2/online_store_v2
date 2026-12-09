@@ -5,6 +5,7 @@ import connectDB from './connect.js'
 import itemModel from './models/item.js'
 import cors from 'cors'
 import authRoutes from "./routes/auth.js";
+import cartRoutes from './routes/cart.js';
 
 const app = express()
 
@@ -17,6 +18,7 @@ connectDB()
 app.use(cors())
 app.use(express.json())
 app.use("/api/auth", authRoutes)
+app.use('/api/cart', cartRoutes);
 
 
 app.get('/', async (req,res) =>{
