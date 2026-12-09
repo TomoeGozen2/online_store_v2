@@ -2,7 +2,7 @@
 //createContext lets you share info between componets
 import { createContext, useContext, useState } from "react";
 
-const API = "http://localhost:3000/api/auth";
+const API = `${import.meta.env.VITE_API_URL}`
 
 const AuthContext = createContext();
 //children are a prop for every react component inside Authprovider
