@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 
 // react router lets you navigate between routes
 import { useNavigate } from "react-router-dom";
+const API = import.meta.env.VITE_API_URL;
 
 export default function Dashboard() {
 
