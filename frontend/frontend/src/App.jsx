@@ -22,18 +22,23 @@ export default function App() {
 
     return (
         
-      <Routes>
-        
-    <Route path="/" element={
-        <div className = "card_text">
-            {items.map(item => (
-                <p key={item._id}>
-                    {item.name}, {item.description}
-                </p>
-            ))}
-        </div>
-    } />
-    <Route path="/" element={<Register />} />
+     <Routes>
+            {/* Homepage: registration above clothing items */}
+            <Route path="/" element={
+                <div>
+                    <Register />
+
+                    <div className="card_text">
+                        {items.map(item => (
+                            <p key={item._id}>
+                                {item.name}, {item.description}, {item.price}
+                            </p>
+                        ))}
+                    </div>
+                </div>
+            } />
+    
+    {/* //if the url is register render the register component */}
     <Route path="/register" element={<Register />} />
     <Route path="/login" element={<Login />} />
     <Route path="/dashboard" element={<Dashboard />} />

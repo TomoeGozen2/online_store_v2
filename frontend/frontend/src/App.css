@@ -1,4 +1,4 @@
-/* 
+
 ul{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -6,7 +6,7 @@ ul{
     list-style: none;
 }
 
-.card_text{
+p{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,6 +20,6 @@ ul{
   
   
 }
-.card_text:hover{
+p:hover{
     transform: scale(1.1)
-} */
+}

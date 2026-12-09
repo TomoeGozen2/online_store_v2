@@ -50,22 +50,30 @@ export function AuthProvider({ children }) {
 
         return data;
     }
-
+    //accepts the username, email, password parameters
     const register = (username, email, password) =>
+        //creates post request to http://localhost:3000/api/auth/register
+    //its then put into req.body ie the thing in postman to store the info
         send("/register", { username, email, password });
-
+    //basically what happens when u login
+    //takes emaila and password as parameters
     async function login(email, password) {
         //data stores backedn response
+        //sends it to the login path http://localhost:3000/api/auth/login
         const data = await send("/login", { email, password });
-
+        //saves jsasonwebtoken into local stoarage
         localStorage.setItem("token", data.token);
+        //saves user into local storage
         localStorage.setItem("user", JSON.stringify(data.user));
 
+
+        //staors this info so we can use it in the state variables
         setToken(data.token);
         setUser(data.user);
     }
-
+    //logout user
     function logout() {
+        //remove token and user
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
@@ -74,12 +82,14 @@ export function AuthProvider({ children }) {
     }
 
     return (
+        //.Provider takes the info in the value and gives it to the children
         <AuthContext.Provider value={{ user, token, register, login, logout }}>
+            {/* //children renders the stuff in the .App/ component if we check main*/}
             {children}
         </AuthContext.Provider>
     );
 }
-
+//custom hook retrieves value from AuthContext.Provider
 export function useAuth() {
     return useContext(AuthContext);
 }
