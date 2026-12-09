@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 // gets info from AuthContext.Provider
 import { useAuth } from "../context/AuthContext.jsx";
 
+
 // react router lets you navigate between routes
 import { useNavigate } from "react-router-dom";
 
@@ -11,6 +12,7 @@ export default function Dashboard() {
 
     // gives this info to useAuth
     const { user, logout } = useAuth();
+    
 
     // to navigate the user to different places
     const navigate = useNavigate();
