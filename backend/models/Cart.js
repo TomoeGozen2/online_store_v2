@@ -12,6 +12,7 @@ const cartSchema = new mongoose.Schema({
     items: [
         {
             product: {
+                //the product has to have the objectid type
                 type: mongoose.Schema.Types.ObjectId,
                 ref: 'Item',
                 required: true
